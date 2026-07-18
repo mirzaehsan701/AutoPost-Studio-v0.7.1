@@ -1,0 +1,1 @@
+"""AutoPost Studio backend package."""

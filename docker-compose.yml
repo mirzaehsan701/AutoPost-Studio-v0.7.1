@@ -1,0 +1,23 @@
+services:
+  autopost:
+    build: .
+    container_name: autopost-studio
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # ZAROORI: dono values badal kar apni rakhein!
+      APP_ENCRYPTION_KEY: "change-me-to-a-long-random-secret-keep-it-safe"
+      DASHBOARD_PASSWORD: "change-me-strong-password"
+      # Apne server ka IP ya domain yahan add karein:
+      ALLOWED_HOSTS: "localhost,127.0.0.1,YOUR_SERVER_IP_OR_DOMAIN"
+      DEBUG: "false"
+    volumes:
+      - autopost-data:/app/backend/data
+      - ./media/images:/media/images
+      - ./media/videos:/media/videos
+      - ./media/posted:/media/posted
+      - ./media/failed:/media/failed
+
+volumes:
+  autopost-data:
